@@ -1,0 +1,11 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: 随机 25 题练习
+      - heading "正在为你生成本次练习题单" [level=1] [ref=e5]
+      - paragraph [ref=e6]: 系统会从题库中随机抽取 25 道题，生成后直接在当前页面开始答题。
+  - link "返回主页" [ref=e7] [cursor=pointer]:
+    - /url: /dashboard
+    - generic [ref=e8]: 🏠
+    - generic [ref=e9]: 主页
+  - alert [ref=e10]

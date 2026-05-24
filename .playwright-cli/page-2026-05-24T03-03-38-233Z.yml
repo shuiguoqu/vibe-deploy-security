@@ -1,0 +1,10 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: AI 强化练习
+      - heading "正在加载练习题单" [level=1] [ref=e5]
+  - link "返回主页" [ref=e6] [cursor=pointer]:
+    - /url: /dashboard
+    - generic [ref=e7]: 🏠
+    - generic [ref=e8]: 主页
+  - alert [ref=e9]

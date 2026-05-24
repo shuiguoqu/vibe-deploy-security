@@ -1,0 +1,92 @@
+- generic [active] [ref=e1]:
+  - main [ref=e157]:
+    - generic [ref=e159]:
+      - generic [ref=e160]:
+        - generic [ref=e161]: 本次练习已完成
+        - heading "提交结果" [level=1] [ref=e162]
+        - paragraph [ref=e163]: 系统已经为你完成评分，并整理出了本次需要重点回看的知识点。
+        - paragraph [ref=e164]: 学习建议：建议优先复习错题和记忆点。
+      - generic [ref=e165]:
+        - paragraph [ref=e166]: 本次得分
+        - paragraph [ref=e167]:
+          - text: "5"
+          - generic [ref=e168]: / 10
+        - generic [ref=e169]:
+          - generic [ref=e170]:
+            - paragraph [ref=e171]: 1m48s
+            - paragraph [ref=e172]: 总用时
+          - generic [ref=e173]:
+            - paragraph [ref=e174]: 54s
+            - paragraph [ref=e175]: 平均/题
+          - generic [ref=e176]:
+            - paragraph [ref=e177]: 57s
+            - paragraph [ref=e178]: 最慢题
+        - generic [ref=e180]: 网络安全
+    - generic [ref=e181]:
+      - generic [ref=e182]:
+        - paragraph [ref=e183]: ✅ 1
+        - paragraph [ref=e184]: 连续打卡天数
+        - paragraph [ref=e185]: 最长 2 天 · 累计 3 天
+      - generic [ref=e186]:
+        - paragraph [ref=e187]: "#17"
+        - paragraph [ref=e188]: 本周班级排名
+        - paragraph [ref=e189]: 共 28 人
+      - generic [ref=e190]:
+        - paragraph [ref=e191]: —
+        - paragraph [ref=e192]: 与上周对比
+        - paragraph [ref=e193]: 上周无数据
+      - generic [ref=e194]:
+        - paragraph [ref=e195]: "150"
+        - paragraph [ref=e196]: 累计答题数
+        - paragraph [ref=e197]: 历史最佳 86.7%
+    - generic [ref=e198]:
+      - generic [ref=e199]:
+        - generic [ref=e200]:
+          - heading "第 1 题：因特网是世界上最大的（ ）。" [level=2] [ref=e201]
+          - generic [ref=e203]: 完全正确
+        - generic [ref=e204]:
+          - paragraph [ref=e205]:
+            - strong [ref=e206]: 你的答案：
+            - text: C
+          - paragraph [ref=e207]:
+            - strong [ref=e208]: 正确答案：
+            - text: C
+          - paragraph [ref=e209]: ⏱ 用时 51s
+        - paragraph [ref=e210]:
+          - strong [ref=e211]: 答案依据：
+          - text: 因特网连接全球各地网络，覆盖范围极广，符合广域网定义。 **选项分析：** A：局域网覆盖范围小，如校园网；B：城域网覆盖一个城市；D：无线网是按传输介质分类，与覆盖范围无关。 **知识点：** 网络按覆盖范围分类：局域网、城域网、广域网。 **记忆：** 广域网范围广，因特网就是最大广域网。
+        - paragraph [ref=e212]:
+          - strong [ref=e213]: 教学指南依据：
+          - text: 因特网是全球范围内互联互通的网络系统，常见网站、在线学习和云服务都依赖它。
+        - paragraph [ref=e214]:
+          - strong [ref=e215]: 记忆点：
+          - text: 因特网属于广域网。
+        - figure "因特网是最大的广域网" [ref=e217]:
+          - img "因特网是最大的广域网" [ref=e218]
+          - generic [ref=e219]: 因特网是最大的广域网
+      - generic [ref=e220]:
+        - generic [ref=e221]:
+          - heading "第 2 题：声音无处不在。生理学上认为，凡是妨碍人们正常休息、学习和工作的声音，以及对人们要听的声音产生干扰的声音都是噪声。噪声与人们的健康息息相关，当噪声过大时，不仅会损伤人耳的听力， 还会影响人的神经系统、损害心脑血管系统。 以下是一个声音检测物联网应用案例，请你根据所学的物联网知识，从A-F选项中选择合适内容，将选项字母填写至作答区域，完成各部分设计(6选4)。 1)感知层设计： 选传感器：要能精确测声音强度，选___(1)。 2)网络层设计： 传数据方式：因工厂大、车间多，选__(2),它安装方便，能在复杂环境传数据。 传输流程：传感器把数据先传给无线路由器，再通过__(3)送到数据处理中心。 3)应用层设计： 收到数据后，先去除异常数据，再和噪声标准对比，若噪声__(4)噪声标准时，系统马上发出警报。 4)系统安全： 为防止恶意软件破坏设备或篡改数据，需要采取一系列全面且有效的防范措施：如加密数据，设防火墙，为所有涉及系统运行的设备，设置复杂密码并定期更换，还要备份数据。" [level=2] [ref=e222]
+          - generic [ref=e224]: 需要复习
+        - generic [ref=e225]:
+          - paragraph [ref=e226]:
+            - strong [ref=e227]: 你的答案：
+            - text: B|D|A|E
+          - paragraph [ref=e228]:
+            - strong [ref=e229]: 正确答案：
+            - text: B|D|C|E
+          - paragraph [ref=e230]: ⏱ 用时 57s
+        - paragraph [ref=e231]:
+          - strong [ref=e232]: 答案依据：
+          - text: 本题来自《习题汇总.docx》，正确答案为[B];[D];[C];[E]。
+        - paragraph [ref=e233]:
+          - strong [ref=e234]: 教学指南依据：
+          - text: 参考《习题汇总.docx》的网络安全题型，重点训练概念辨析、场景判断和基础操作识记。
+        - paragraph [ref=e235]:
+          - strong [ref=e236]: 记忆点：
+          - text: 记住本题核心结论：[B];[D];[C];[E]。
+  - link "返回主页" [ref=e6] [cursor=pointer]:
+    - /url: /dashboard
+    - generic [ref=e7]: 🏠
+    - generic [ref=e8]: 主页
+  - alert [ref=e9]

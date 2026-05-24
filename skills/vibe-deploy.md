@@ -62,7 +62,7 @@ uptime
 
 ```bash
 # 运行 vps-first-setup.sh
-bash <(curl -fsSL https://raw.githubusercontent.com/shuiguoqu/vibe-deploy-security/main/hardening/vps-first-setup.sh) \
+bash <(curl -fsSL https://raw.githubusercontent.com/shuiguoqu/vibe-deploy-security-skills/main/hardening/vps-first-setup.sh) \
   --ssh-port [用户选择的端口] \
   --alert-webhook [用户的飞书webhook]
 ```

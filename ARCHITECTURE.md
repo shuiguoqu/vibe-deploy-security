@@ -119,7 +119,7 @@ knowledge/
 ### 方式一：Claude Code skill（主推）
 ```bash
 # 克隆到本地
-git clone https://github.com/shuiguoqu/vibe-deploy-security ~/.claude/skills/vibe-deploy
+git clone https://github.com/shuiguoqu/vibe-deploy-security-skills ~/.claude/skills/vibe-deploy
 
 # 在 Claude Code 里使用
 /vibe-arch    # 立项时

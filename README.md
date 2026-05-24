@@ -22,7 +22,7 @@
 ### 🏗 我刚开始，想把项目部署到 VPS
 ```bash
 # 先扫描你的配置
-bash <(curl -fsSL https://raw.githubusercontent.com/shuiguoqu/vibe-deploy-security/main/detectors/scan.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/shuiguoqu/vibe-deploy-security-skills/main/detectors/scan.sh)
 
 # 或者用 Claude Code skill
 /vibe-security
@@ -43,7 +43,7 @@ Claude 会：连接服务器 → 配置防火墙 → 加安全参数 → 部署�
 ### 🆕 我刚拿到一台新 VPS
 ```bash
 # 一键加固（需要先决定一个 SSH 端口，别用 22）
-bash <(curl -fsSL https://raw.githubusercontent.com/shuiguoqu/vibe-deploy-security/main/hardening/vps-first-setup.sh) \
+bash <(curl -fsSL https://raw.githubusercontent.com/shuiguoqu/vibe-deploy-security-skills/main/hardening/vps-first-setup.sh) \
   --ssh-port 49726 \
   --alert-webhook "https://open.feishu.cn/..."
 ```
@@ -134,10 +134,10 @@ vibe-deploy-security/
 ## 安装到 Claude Code
 
 ```bash
-git clone https://github.com/shuiguoqu/vibe-deploy-security
+git clone https://github.com/shuiguoqu/vibe-deploy-security-skills
 
 # 在 ~/.claude/settings.json 里添加 skills 路径：
-# "skillsDirectories": ["./vibe-deploy-security/skills", "./vibe-deploy-security/skill"]
+# "skillsDirectories": ["./vibe-deploy-security-skills/skills", "./vibe-deploy-security-skills/skill"]
 ```
 
 使用：

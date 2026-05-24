@@ -1,0 +1,23 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e5]: 八年级 · 信息中考
+        - heading "练题系统" [level=1] [ref=e6]
+        - paragraph [ref=e7]: 选择班级并输入姓名，进入本周练习
+      - generic [ref=e8]:
+        - generic [ref=e9]:
+          - generic [ref=e10]: 开始本周练习
+          - heading "输入信息后立即进入答题" [level=3] [ref=e11]
+          - paragraph [ref=e12]: 本系统会保存你的本次练习成绩，提交后可以立即查看解析与薄弱知识点。
+        - generic [ref=e13]:
+          - generic [ref=e14]: 班级
+          - combobox [ref=e15]
+        - generic [ref=e16]:
+          - generic [ref=e17]: 真实姓名
+          - textbox "请输入姓名" [ref=e18]
+        - generic [ref=e19]:
+          - generic [ref=e20]: 座位号（可选）
+          - textbox "例如 3-2" [ref=e21]
+        - button "开始本周练习 →" [ref=e22] [cursor=pointer]
+  - alert [ref=e23]

@@ -214,7 +214,7 @@ snap remove lxd  # lxd 是已知攻击入口，不用就删
 把这段命令复制到服务器上运行，快速扫描最关键的几项：
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/shuiguoqu/vibe-deploy-security/main/detectors/scan.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/shuiguoqu/vibe-deploy-security-skills/main/detectors/scan.sh)
 ```
 
 或者用本地版本：

@@ -1,0 +1,142 @@
+- generic [active] [ref=e1]:
+  - alert [ref=e23]
+  - main [ref=e24]:
+    - generic [ref=e26]:
+      - generic [ref=e27]:
+        - generic [ref=e28]: 本周练习
+        - heading "👋 321，加油！" [level=1] [ref=e29]
+        - paragraph [ref=e30]: 选一个模式开始今天的练习，提交后可以立即看到成绩和班级排名。
+      - generic [ref=e31]:
+        - paragraph [ref=e32]: 👋 0
+        - paragraph [ref=e33]: 连续打卡天数
+        - paragraph [ref=e34]: 最长 2 天 · 累计 2 天
+    - generic [ref=e35]:
+      - generic [ref=e36]:
+        - paragraph [ref=e37]: 今日目标
+        - generic [ref=e38]:
+          - generic [ref=e39]: "0"
+          - generic [ref=e40]: / 20 题
+        - paragraph [ref=e42]: 今日建议完成 20 题
+      - generic [ref=e43]:
+        - paragraph [ref=e44]: 本周班级排名
+        - paragraph [ref=e45]: "#17"
+        - paragraph [ref=e46]: 共 28 人
+      - generic [ref=e47]:
+        - paragraph [ref=e48]: 本周正确率
+        - paragraph [ref=e49]: 59%
+        - paragraph [ref=e50]: 本周已答 150 题
+        - paragraph [ref=e51]: 建议先巩固基础知识点
+    - generic [ref=e52]:
+      - paragraph [ref=e53]: 个性化建议
+      - paragraph [ref=e54]: 💡 建议今天优先练：物联网基础、RFID与电子标签
+    - generic [ref=e55]:
+      - generic [ref=e56]:
+        - generic [ref=e57]: 👇
+        - generic [ref=e58]: 点击下方蓝色按钮，马上开始今天的练习！
+      - button "📚 本周练习 · 主要模式 开始本周练习 随机 25 题 · 答完即出解析 · 计入班级排行 点这里开始 →" [ref=e59] [cursor=pointer]:
+        - generic [ref=e60]: 📚
+        - generic [ref=e61]:
+          - generic [ref=e62]: 本周练习 · 主要模式
+          - paragraph [ref=e63]: 开始本周练习
+          - paragraph [ref=e64]: 随机 25 题 · 答完即出解析 · 计入班级排行
+        - generic [ref=e65]: 点这里开始 →
+      - button "✨ AI 强化练习 AI强化练习·fill_blank测试作业 老师根据全班错题，用 AI 定向出题 · 专攻薄弱点 去做题 →" [ref=e66] [cursor=pointer]:
+        - generic [ref=e67]: ✨
+        - generic [ref=e68]:
+          - generic [ref=e69]: AI 强化练习
+          - paragraph [ref=e70]: AI强化练习·fill_blank测试作业
+          - paragraph [ref=e71]: 老师根据全班错题，用 AI 定向出题 · 专攻薄弱点
+        - generic [ref=e72]: 去做题 →
+      - generic [ref=e73]:
+        - paragraph [ref=e74]: 其他练习模式
+        - generic [ref=e75]:
+          - button "🔥 疯狂刷题 100 题连刷 每题即时反馈" [ref=e76] [cursor=pointer]:
+            - generic [ref=e77]: 🔥
+            - generic [ref=e78]: 疯狂刷题
+            - generic [ref=e79]:
+              - text: 100 题连刷
+              - text: 每题即时反馈
+          - button "📝 模拟考试 25 题不显示答案 测试真实水平" [ref=e80] [cursor=pointer]:
+            - generic [ref=e81]: 📝
+            - generic [ref=e82]: 模拟考试
+            - generic [ref=e83]:
+              - text: 25 题不显示答案
+              - text: 测试真实水平
+          - button "🎯 错题冲刺 专练做错过的题 针对薄弱点" [ref=e84] [cursor=pointer]:
+            - generic [ref=e85]: 🎯
+            - generic [ref=e86]: 错题冲刺
+            - generic [ref=e87]:
+              - text: 专练做错过的题
+              - text: 针对薄弱点
+    - generic [ref=e88]:
+      - generic [ref=e89]:
+        - heading "本周班级排行榜" [level=2] [ref=e90]
+        - generic [ref=e91]: 2026-05-18 ~ 2026-05-24
+      - generic [ref=e92]:
+        - generic [ref=e93]:
+          - generic [ref=e94]: 🥇
+          - generic [ref=e95]: 高玉凤
+          - generic [ref=e96]: 97%
+          - generic [ref=e97]: 60 题
+          - generic [ref=e98]: 97.7分
+        - generic [ref=e99]:
+          - generic [ref=e100]: 🥈
+          - generic [ref=e101]: 任哲明
+          - generic [ref=e102]: 97%
+          - generic [ref=e103]: 30 题
+          - generic [ref=e104]: 82.7分
+        - generic [ref=e105]:
+          - generic [ref=e106]: 🥉
+          - generic [ref=e107]: 吕晓钰
+          - generic [ref=e108]: 93%
+          - generic [ref=e109]: 30 题
+          - generic [ref=e110]: 80.3分
+        - generic [ref=e111]:
+          - generic [ref=e112]: "#4"
+          - generic [ref=e113]: 任治豪
+          - generic [ref=e114]: 93%
+          - generic [ref=e115]: 30 题
+          - generic [ref=e116]: 80.3分
+        - generic [ref=e117]:
+          - generic [ref=e118]: "#5"
+          - generic [ref=e119]: 范煜涵
+          - generic [ref=e120]: 93%
+          - generic [ref=e121]: 30 题
+          - generic [ref=e122]: 80.3分
+        - generic [ref=e123]:
+          - generic [ref=e124]: "#6"
+          - generic [ref=e125]: 刘宣彤
+          - generic [ref=e126]: 90%
+          - generic [ref=e127]: 30 题
+          - generic [ref=e128]: 78.0分
+        - generic [ref=e129]:
+          - generic [ref=e130]: "#7"
+          - generic [ref=e131]: 史瑞麟
+          - generic [ref=e132]: 90%
+          - generic [ref=e133]: 30 题
+          - generic [ref=e134]: 78.0分
+        - generic [ref=e135]:
+          - generic [ref=e136]: "#8"
+          - generic [ref=e137]: 郭子义
+          - generic [ref=e138]: 87%
+          - generic [ref=e139]: 30 题
+          - generic [ref=e140]: 75.7分
+        - generic [ref=e141]:
+          - generic [ref=e142]: "#9"
+          - generic [ref=e143]: 董玉明
+          - generic [ref=e144]: 83%
+          - generic [ref=e145]: 60 题
+          - generic [ref=e146]: 88.3分
+        - generic [ref=e147]:
+          - generic [ref=e148]: "#10"
+          - generic [ref=e149]: 董玉荣
+          - generic [ref=e150]: 83%
+          - generic [ref=e151]: 30 题
+          - generic [ref=e152]: 73.3分
+        - generic [ref=e153]: · · ·
+        - generic [ref=e154]:
+          - generic [ref=e155]: "#17"
+          - generic [ref=e156]: 321 (我)
+          - generic [ref=e157]: 59%
+          - generic [ref=e158]: 150 题
+          - generic [ref=e159]: 71.5分
