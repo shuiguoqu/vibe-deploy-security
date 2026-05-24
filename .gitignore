@@ -1,0 +1,7 @@
+# 不要把服务器信息提交上去
+*.env
+.env.*
+monitor.local.sh
+scan.local.sh
+*.key
+*.pem
