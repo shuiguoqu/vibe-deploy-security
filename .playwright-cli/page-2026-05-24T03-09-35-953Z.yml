@@ -1,7 +1,0 @@
-- generic [active] [ref=e1]:
-  - main [ref=e2]: 正在加载成绩...
-  - link "返回主页" [ref=e3] [cursor=pointer]:
-    - /url: /dashboard
-    - generic [ref=e4]: 🏠
-    - generic [ref=e5]: 主页
-  - alert [ref=e6]

@@ -5,3 +5,8 @@ monitor.local.sh
 scan.local.sh
 *.key
 *.pem
+
+# playwright 缓存和截图
+.playwright-cli/
+*.png
+*.webm
