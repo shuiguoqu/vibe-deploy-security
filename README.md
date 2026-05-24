@@ -1,132 +1,179 @@
-# vibe-deploy-security
+# vibe-deploy-security-skills
 
-**你用 AI 写了个项目，现在要部署。这个工具陪你从第一行代码到上线后不被挖矿。**
-
----
-
-## 这是什么
-
-一套 Claude Code skill 集合，为**没有运维背景的 vibe-coder** 设计。
-
-不是安全教程，不是工具大全。是**陪伴者**——在你不知道自己不知道什么的时候，告诉你该检查什么、该怎么做。
-
-背景：一个信息技术老师用 AI 做了一个学生练题系统，部署在 VPS 上。服务器被加密货币矿机攻击了 **4次**，每次都以为修好了，其实没有。这套工具是从这4次失败里提炼出来的。
-
-→ [查看完整攻击经历](stories/real-attacks.md)  
-→ [查看设计理念](skill/SKILL-DESIGN.md)
+> **Vibe Coding 时代的部署安全急救包。**  
+> 给用 AI 写了项目、但不懂运维的人。
 
 ---
 
-## 根据你现在的处境，选一个入口
+## 这里的故事
 
-### 🏗 我刚开始，想把项目部署到 VPS
+一个信息科技老师用 Claude 做了一个学生练题系统，跑起来了，学生真的在用。
+
+然后服务器被挖矿了。**四次。**
+
+每次都以为修好了。
+
+第三次修完的第二天早上，又被打了——因为自动重启脚本（watchdog）还在用旧命令，每5分钟自动把漏洞复活一次。
+
+> **Kill 进程，只是止血。  
+> 改配置，才是治疗。  
+> 更新自动化脚本，才是不复发。**
+
+这套工具是从这四次失败里提炼出来的，加上 Docker 官方安全文档、OWASP Docker Security Cheat Sheet 里适合个人 VPS 的部分，做成了普通人能直接执行的版本。
+
+→ [四次真实攻击的完整记录](stories/real-attacks.md)
+
+---
+
+## 三分钟检查：你的服务器现在安全吗？
+
 ```bash
-# 先扫描你的配置
 bash <(curl -fsSL https://raw.githubusercontent.com/shuiguoqu/vibe-deploy-security-skills/main/detectors/scan.sh)
-
-# 或者用 Claude Code skill
-/vibe-security
 ```
-→ [部署前检查清单](checklist/pre-deploy.md)
+
+输出示例：
+
+```
+[P0] PostgreSQL 5432 绑定到 0.0.0.0 — 公网可访问
+     当前：-p 5432:5432
+     修复：-p 127.0.0.1:5432:5432
+     风险：自动扫描器通常在24小时内发现并攻击
+
+[P0] watchdog.sh: frontend 容器缺少 /tmp noexec
+     风险：重启后漏洞自动复活
+
+[P1] SSH 仍在端口 22
+[P1] UFW 未显式 deny 5432
+
+[OK] 数据库密码非弱密码
+[OK] CPU 负载正常
+```
+
+**P0 = 不修不能上线 / P1 = 上线当天修 / OK = 通过**
 
 ---
 
-### 🚀 我要部署了，让 AI 帮我操作
-在 Claude Code 里说："帮我部署到服务器，服务器 IP 是 XX，SSH 端口是 XX"
+## 根据你现在的处境，选入口
 
-Claude 会：连接服务器 → 配置防火墙 → 加安全参数 → 部署监控 → 验收测试
+### 🆕 刚拿到一台新 VPS
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/shuiguoqu/vibe-deploy-security-skills/main/hardening/vps-first-setup.sh) \
+  --ssh-port 你选的端口 \
+  --alert-webhook "https://open.feishu.cn/..."
+```
+
+做什么：改 SSH 端口、启用 UFW、装 fail2ban、配监控报警。
+
+→ [vps-first-setup.sh 说明](hardening/vps-first-setup.sh)
+
+---
+
+### 🏗 项目要部署了，让 Claude 帮你操作
+
+在 Claude Code 里说："帮我部署到服务器，IP 是 XX，SSH 端口是 XX"
+
+Claude 会：审查现有配置 → 配防火墙 → 生成含安全参数的 watchdog → 装监控 → 跑 scan.sh 验收
 
 → [/vibe-deploy skill](skills/vibe-deploy.md)
 
 ---
 
-### 🆕 我刚拿到一台新 VPS
-```bash
-# 一键加固（需要先决定一个 SSH 端口，别用 22）
-bash <(curl -fsSL https://raw.githubusercontent.com/shuiguoqu/vibe-deploy-security-skills/main/hardening/vps-first-setup.sh) \
-  --ssh-port 49726 \
-  --alert-webhook "https://open.feishu.cn/..."
-```
-→ [vps-first-setup.sh](hardening/vps-first-setup.sh)
+### 📡 已上线，想配置监控报警
 
----
-
-### 📡 项目上线了，想配置监控和报警
 ```bash
-# 部署监控脚本（每5分钟检测，异常时推送飞书/Telegram）
-curl -fsSL https://raw.githubusercontent.com/.../alerts/monitor.sh -o /root/security_monitor.sh
-# 编辑配置飞书 Webhook
+curl -fsSL https://raw.githubusercontent.com/shuiguoqu/vibe-deploy-security-skills/main/alerts/monitor.sh \
+  -o /root/security_monitor.sh
+# 编辑里面的 FEISHU_WEBHOOK
 nano /root/security_monitor.sh
-# 加入 crontab
 (crontab -l 2>/dev/null; echo "*/5 * * * * /root/security_monitor.sh") | crontab -
 ```
+
 → [monitor.sh 配置说明](alerts/monitor.sh)
 
 ---
 
-### 🚨 我的服务器 CPU 很高，疑似被攻击了
-```
+### 🚨 CPU 异常 / 疑似被攻击
+
 立刻运行：
-```
+
 ```bash
 uptime && lsof 2>/dev/null | grep deleted | grep -vE '\.so\.|log|pipe|socket|docker|node' | head -5
 ```
 
-然后把输出发给 Claude，说"帮我用 vibe-incident 处理"。
+把输出发给 Claude，说"帮我用 vibe-incident 处理"。
 
-→ [急救手册](checklist/emergency-response.md)  
+→ [急救手册（按步骤）](checklist/emergency-response.md)  
 → [/vibe-incident skill](skills/vibe-incident.md)  
 → [已知攻击模式库](knowledge/attack-patterns.md)
 
 ---
 
-## 核心知识：六条不犯第二次的规律
+## 六条不犯第二次的规律
 
 ```
-1. 数据库端口绑 0.0.0.0 = 被打只是时间问题（24小时内）
-   修复：-p 127.0.0.1:5432:5432，不是 -p 5432:5432
+规律1：数据库端口绑 0.0.0.0 = 被打只是时间问题（通常24小时内）
+修复：-p 127.0.0.1:5432:5432，不是 -p 5432:5432
+来源：Docker 官方 — 端口绑定安全实践
 
-2. 前端容器 /tmp 可执行 = 攻击者的工作台
-   修复：--tmpfs /tmp:rw,noexec,nosuid
+规律2：前端容器 /tmp 可执行 = 攻击者的工作台
+修复：--tmpfs /tmp:rw,noexec,nosuid
+来源：OWASP Docker Security Cheat Sheet — Filesystem restrictions
 
-3. 修了现场，没修制度（最贵的教训）
-   修复：每次手工改了什么，立刻更新 watchdog/docker-compose
+规律3：修了现场，没修制度（最贵的教训）
+修复：每次手工改了什么，立刻更新 watchdog/docker-compose
+真实代价：watchdog 把漏洞自动复活了三次
 
-4. 守护进程比矿机本体更危险
-   命令：lsof | grep deleted | grep -v .so
+规律4：守护进程比矿机本体更危险
+命令：lsof | grep deleted | grep -v .so
+原理：守护进程删除自身文件后继续运行，kill 矿机无效
 
-5. UFW deny 不一定阻止 Docker expose 的端口
-   双重保险：端口绑定 127.0.0.1 + UFW deny
+规律5：UFW deny 不一定阻止 Docker expose 的端口
+原因：Docker 直接写 iptables，绕过 UFW
+双重保险：端口绑定 127.0.0.1 + UFW deny
 
-6. iptables-persistent 可能保存损坏的规则
-   不要混用 iptables -F 和 UFW
+规律6：iptables-persistent 可能保存损坏的规则
+不要混用 iptables -F 和 UFW，会导致 SSH 断连
 ```
+
+---
+
+## 权威来源映射
+
+这套工具里的建议，对应到以下公认来源：
+
+| 本工具的规则 | 对应权威来源 |
+|-------------|------------|
+| 数据库端口绑 127.0.0.1 | [Docker 端口绑定安全实践](https://docs.docker.com/engine/network/#published-ports) |
+| /tmp noexec + read-only 容器 | [OWASP Docker Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html) |
+| no-new-privileges（进阶） | [CIS Docker Benchmark](https://docs.docker.com/dhi/core-concepts/cis/) |
+| UFW + Docker iptables 冲突 | [Baeldung: Docker published ports ignoring UFW](https://www.baeldung.com/linux/docker-container-published-port-ignoring-ufw-rules) |
+| Rootless Docker（进阶） | [Docker Rootless mode 官方文档](https://docs.docker.com/engine/security/rootless/) |
 
 ---
 
 ## 文件结构
 
 ```
-vibe-deploy-security/
-├── skills/                    ← Claude Code skill 定义
-│   ├── vibe-deploy.md         ← AI 辅助部署（含安全流程）
-│   └── vibe-incident.md       ← 安全事件响应（急救+溯源）
+vibe-deploy-security-skills/
+├── skills/
+│   ├── vibe-deploy.md      ← /vibe-deploy：AI 辅助 SSH 部署
+│   └── vibe-incident.md    ← /vibe-incident：安全事件急救+溯源
 ├── skill/
-│   ├── skill.md               ← /vibe-security（部署前审查）
-│   └── SKILL-DESIGN.md        ← 设计文档和用户画像
-├── checklist/
-│   ├── pre-deploy.md          ← 人工检查清单
-│   └── emergency-response.md  ← 急救手册（按步骤）
+│   └── skill.md            ← /vibe-security：部署前配置审查
 ├── detectors/
-│   └── scan.sh                ← 一键扫描7类安全风险
+│   └── scan.sh             ← 一键扫描，P0/P1 分级输出
 ├── alerts/
-│   └── monitor.sh             ← 持续监控+飞书/Telegram报警
+│   └── monitor.sh          ← 持续监控 + 飞书/Telegram 报警
 ├── hardening/
-│   └── vps-first-setup.sh     ← 新 VPS 一键加固
+│   └── vps-first-setup.sh  ← 新 VPS 一键加固
+├── checklist/
+│   ├── pre-deploy.md       ← 部署前人工检查清单
+│   └── emergency-response.md ← 急救手册
 ├── knowledge/
-│   └── attack-patterns.md     ← 已知攻击模式库（持续更新）
+│   └── attack-patterns.md  ← 攻击模式库（每次事件后更新）
 └── stories/
-    └── real-attacks.md        ← 4次真实攻击完整记录
+    └── real-attacks.md     ← 四次真实攻击完整记录
 ```
 
 ---
@@ -135,16 +182,25 @@ vibe-deploy-security/
 
 ```bash
 git clone https://github.com/shuiguoqu/vibe-deploy-security-skills
-
-# 在 ~/.claude/settings.json 里添加 skills 路径：
-# "skillsDirectories": ["./vibe-deploy-security-skills/skills", "./vibe-deploy-security-skills/skill"]
 ```
 
-使用：
+在 `~/.claude/settings.json` 里添加：
+
+```json
+{
+  "skillsDirectories": [
+    "./vibe-deploy-security-skills/skills",
+    "./vibe-deploy-security-skills/skill"
+  ]
+}
 ```
-/vibe-security   ← 部署前，扫描你的配置文件
-/vibe-deploy     ← 让 Claude SSH 帮你完成整个部署流程
-/vibe-incident   ← 服务器异常时，急救+溯源+修复
+
+然后在 Claude Code 里直接使用：
+
+```
+/vibe-security   ← 部署前，审查你的配置文件
+/vibe-deploy     ← 让 Claude SSH 帮你完成整个部署
+/vibe-incident   ← 服务器异常时，急救 + 溯源 + 修复
 ```
 
 ---
